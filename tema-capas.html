@@ -158,8 +158,7 @@ nav a.off{border-style:dashed;color:var(--mut)}
 </div></header>
 <div id="tl"></div>
 <section class="band" id="entregas" hidden><div class="wrap" id="ent"></div></section>
-<main id="indice"></main>
-<section class="band" id="creditos" hidden><div class="wrap"><h2>Créditos</h2><p><b>Autoría</b><br>Mg. Santiago Pazmiño, docente, autor y diseño pedagógico y curricular.<br>Carrera de Diseño Gráfico, Facultad de Arquitectura y Urbanismo, Universidad UTE · Animación Digital.</p><p><b>Uso de IA (acotado)</b><br>Desarrollo y redacción asistidos con Claude, de Anthropic, bajo dirección y revisión del docente.</p><p><b>Recursos de terceros</b><br>Tutoriales y canales enlazados, y videos o imágenes de Pexels y Pixabay, cada uno con su licencia.</p><p style="margin-bottom:0"><b>Licencia</b><br>CC BY-NC-SA 4.0, sujeta a la política de propiedad intelectual de la Universidad UTE.</p></div></section></div>
+<main id="indice"></main></div>
 <nav class="scroll" id="nav" aria-label="Páginas"></nav>
 <main id="main"></main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
@@ -185,7 +184,7 @@ const GRABAR = [
   "Graba 3 o 4 tomas y quédate con la más estable."
 ];
 const BITACORA = {
-  marca: { nombre: "Rutas de Animación Digital", linea: "Universidad UTE · Diseño Gráfico", version: "Versión beta" },
+  marca: { nombre: "Rutas de Animación Digital", linea: "Universidad UTE · Diseño Gráfico", version: "" },
   materia: {
     nombre: "Del plano al espacio: 3D, video y mapping en After Effects",
     titulo: "Rutas de Animación Digital",
@@ -639,7 +638,7 @@ const BITACORA = {
     teclas_fuente: ["Adobe: referencia de métodos abreviados de teclado", "https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html"],
     proxima: { t: "Curso completo de After Effects de Mauro Arredondo", url: "https://www.youtube.com/watch?v=rumzzMqgSC0", d: "Unas cinco horas, desde lo básico hasta logo animado, rastreo 3D y rotoscopia. De aquí saldrán los próximos atajos de esta sección." }
   },
-  pie: "Rutas en versión beta. Cada ruta lleva el número de su sesión en el sílabo. Las vistas previas son simulaciones en el navegador; los nombres de menús en español pueden variar según la versión de After Effects."
+  pie: "Cada ruta lleva el número de su sesión en el sílabo. Las vistas previas son simulaciones en el navegador; los nombres de menús en español pueden variar según la versión de After Effects."
 };
 </script>
 
@@ -658,7 +657,7 @@ const list=(a,cls='')=>`<ul class="${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join
 const modes={cajas:[['foto','Foto frontal'],['plantilla','Plantilla'],['proyeccion','Proyección']],warp:[['sin','Sin corrección'],['con','Con Fijar esquinas']],tracker:[['original','Plano original'],['puntos','Puntos de rastreo'],['resultado','Resultado']],mate:[['sin','Sin recorte'],['con','Con recorte']]};
 const titulosDemo={cajas:'Del objeto a la proyección',warp:'Corrección con Fijar esquinas',parallax:'Paralaje con cámara',easing:'Lineal y Easy Ease',trazo:'Recortar trazados y Repetidor',onda:'Onda y partículas',luz:'Luz y sombra',mate:'Rotoscopia: delante y detrás',tracker:'Rastreador de cámara 3D'};
 
-$('brand').innerHTML=`<b>${esc(B.marca.nombre)}</b><span>${esc(B.marca.linea)}</span><span>${esc(B.marca.version)}</span>`;
+$('brand').innerHTML=`<b>${esc(B.marca.nombre)}</b><span>${esc(B.marca.linea)}</span>${B.marca.version?`<span>${esc(B.marca.version)}</span>`:''}`;
 const P=PAGINA,HM=Object.assign({},B.materia,P.hero||{});
 const TEMA=B.temas.find(x=>x.id===P.tema);
 const link=(tema,ruta)=>tema===P.tema?'#'+(ruta||'portada'):P.urls[tema]+(ruta?'#'+ruta:'');
@@ -864,7 +863,7 @@ const tlWire=L=>{const r=$('tlR'),svg=$('tlSvg'),Pn=$('tlP'),cti=$('tlCti'),dot=
  svg.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=false));
  r.addEventListener('input',upd);upd()};
 if(P.tema==='indice'){const TL=tlBuild();$('tl').innerHTML=TL.html;tlWire(TL)}
-if(P.tema==='indice'){const g=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');$('ent').innerHTML=`<h2>Entregas</h2><p class="note">Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${g}`;$('entregas').hidden=false;$('creditos').hidden=false}
+if(P.tema==='indice'){const g=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');$('ent').innerHTML=`<h2>Entregas</h2><p class="note">Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${g}`;$('entregas').hidden=false}
 
 const AT=B.atajos;
 const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class="wrap">
@@ -878,7 +877,7 @@ const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class
 </div></section>`;
 $('main').innerHTML=all.map(clase).join('')+(P.tema==='indice'?atajosHTML:'');
 const route=()=>{const h=location.hash.slice(1);const id=(all.some(c=>c.id===h)||(h==='atajos'&&P.tema==='indice'))?'v-'+h:'v-portada';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(id==='v-portada'?'portada':h)?'page':'false'));if(h&&id!=='v-portada'||h==='portada')scrollTo(0,0);cvs.forEach(fit)};
-$('foot').innerHTML=`<p class="note">${esc(B.pie)}</p><p class="note" style="margin:0"><b>${esc(B.marca.nombre)}</b> · ${esc(B.marca.linea)}</p>`;
+$('foot').innerHTML=`<p class="note">${esc(B.pie)}</p><div class="creditos"><p class="note" style="margin:14px 0 4px"><b>Créditos</b></p><p class="note" style="margin:0 0 6px"><b>Mg. Santiago Pazmiño</b>, docente, autor y diseño pedagógico y curricular.<br>Carrera de Diseño Gráfico, Facultad de Arquitectura y Urbanismo, Universidad UTE · Animación Digital.</p><p class="note" style="margin:0"><b>Uso de IA (acotado):</b> Desarrollo y redacción asistidos con Claude, de Anthropic, bajo dirección y revisión del docente.<br><b>Recursos de terceros:</b> tutoriales y canales enlazados, y videos o imágenes de Pexels y Pixabay, cada uno con su licencia.<br><b>Licencia:</b> CC BY-NC-SA 4.0, sujeta a la política de propiedad intelectual de la Universidad UTE.</p></div>`;
 
 /* ---------- Demos ---------- */
 const W=640,H=360;

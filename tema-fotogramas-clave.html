@@ -157,7 +157,7 @@ nav a.off{border-style:dashed;color:var(--mut)}
 </div>
 </div></header>
 <div id="tl"></div>
-<section class="band" id="entregas" hidden><div class="wrap" id="ent"></div></section>
+<section class="band" id="ent-bloque" hidden><div class="wrap"><h2>Entregas</h2><div id="ent"></div></div></section>
 <main id="indice"></main></div>
 <nav class="scroll" id="nav" aria-label="Páginas"></nav>
 <main id="main"></main>
@@ -863,7 +863,9 @@ const tlWire=L=>{const r=$('tlR'),svg=$('tlSvg'),Pn=$('tlP'),cti=$('tlCti'),dot=
  svg.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=false));
  r.addEventListener('input',upd);upd()};
 if(P.tema==='indice'){const TL=tlBuild();$('tl').innerHTML=TL.html;tlWire(TL)}
-if(P.tema==='indice'){const g=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');$('ent').innerHTML=`<h2>Entregas</h2><p class="note">Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${g}`;$('entregas').hidden=false}
+const ENT_GR=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');
+const ENT_VIEW=P.tema==='indice'?`<section class="view band cls" id="v-entregas" hidden><div class="wrap"><p class="note" style="margin-bottom:14px"><a href="#portada">Índice</a> · Sección aparte de las rutas</p><h2>Entregas</h2><p class="note">Ordenadas por tema. Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${ENT_GR}<div class="pn"><a href="#portada">← Índice</a></div></div></section>`:'';
+if(P.tema==='indice'){const ids=Object.keys(ENTREGA),ab=ids.filter(id=>entEstado(id)==='abierta'),px=ids.find(id=>entEstado(id)==='antes');const r=id=>B.semanas.flatMap(s=>s.clases).find(x=>x.id===id).sesion;const det=ab.length?`Abiertas ahora: ${ab.map(id=>`Ruta ${r(id)} · ${esc(ENTREGA[id][0])}`).join(' · ')}`:px?`Ninguna abierta ahora. La próxima, Ruta ${r(px)} · ${esc(ENTREGA[px][0])}, se habilita el ${esc(ENTREGA[px][3])}.`:'Todas las entregas ya cerraron.';$('ent').innerHTML=`<a class="card" href="#entregas" style="grid-template-columns:minmax(0,1fr)"><div><h3>Entregas en Moodle, por tema</h3><p class="note" style="margin-bottom:6px">${det}</p><span class="go">Abrir Entregas →</span></div></a>`;$('ent-bloque').hidden=false}
 
 const AT=B.atajos;
 const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class="wrap">
@@ -875,8 +877,8 @@ const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class
 <div class="sec"><h3 class="sh"><span>→</span>Próxima fuente</h3><div class="auto"><span class="t">En preparación</span><p style="margin:0"><a href="${esc(AT.proxima.url)}" target="_blank" rel="noopener">${esc(AT.proxima.t)}</a>. ${esc(AT.proxima.d)}</p></div></div>
 <div class="pn"><a href="#portada">← Índice</a></div>
 </div></section>`;
-$('main').innerHTML=all.map(clase).join('')+(P.tema==='indice'?atajosHTML:'');
-const route=()=>{const h=location.hash.slice(1);const id=(all.some(c=>c.id===h)||(h==='atajos'&&P.tema==='indice'))?'v-'+h:'v-portada';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(id==='v-portada'?'portada':h)?'page':'false'));if(h&&id!=='v-portada'||h==='portada')scrollTo(0,0);cvs.forEach(fit)};
+$('main').innerHTML=all.map(clase).join('')+(P.tema==='indice'?atajosHTML+ENT_VIEW:'');
+const route=()=>{const h=location.hash.slice(1);const id=(all.some(c=>c.id===h)||((h==='atajos'||h==='entregas')&&P.tema==='indice'))?'v-'+h:'v-portada';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(id==='v-portada'?'portada':h)?'page':'false'));if(h&&id!=='v-portada'||h==='portada')scrollTo(0,0);cvs.forEach(fit)};
 $('foot').innerHTML=`<p class="note">${esc(B.pie)}</p><div class="creditos"><p class="note" style="margin:14px 0 4px"><b>Créditos</b></p><p class="note" style="margin:0 0 6px"><b>Mg. Santiago Pazmiño</b>, docente, autor y diseño pedagógico y curricular.<br>Carrera de Diseño Gráfico, Facultad de Arquitectura y Urbanismo, Universidad UTE · Animación Digital.</p><p class="note" style="margin:0"><b>Uso de IA (acotado):</b> Desarrollo y redacción asistidos con Claude, de Anthropic, bajo dirección y revisión del docente.<br><b>Recursos de terceros:</b> tutoriales y canales enlazados, y videos o imágenes de Pexels y Pixabay, cada uno con su licencia.<br><b>Licencia:</b> CC BY-NC-SA 4.0, sujeta a la política de propiedad intelectual de la Universidad UTE.</p></div>`;
 
 /* ---------- Demos ---------- */

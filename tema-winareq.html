@@ -152,6 +152,8 @@ nav a.ini{background:var(--yel);color:#0b0b0b;border-color:var(--yel)}
 nav a.act{background:var(--ink);color:var(--bg)}
 nav a .av{font-weight:500;opacity:.75;margin-left:6px}
 nav a.dada-n{color:var(--mut)}
+.tutoria .tut-nombre{display:block;width:100%;max-width:360px;margin:6px 0 0;padding:10px 12px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font:inherit}
+.tutoria .tut-btn{cursor:pointer;font:inherit;font-weight:800}
 </style>
 </head>
 <body>
@@ -653,6 +655,10 @@ const BITACORA = {
 const B=BITACORA;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const $=id=>document.getElementById(id);
+const TUT_MAIL='santiago.pazmino@ute.edu.ec';
+const tutHTML=c=>`<div class="tutoria"><h3 style="margin-top:18px">¿Necesitas ayuda con esta ruta?</h3><label class="note" for="tn-${c.id}">Tu nombre y apellido</label><input class="tut-nombre" id="tn-${c.id}" type="text" autocomplete="name" placeholder="Nombre y apellido"><button class="subir tut-btn" type="button" data-n="${c.sesion}" data-t="${esc(c.titulo)}" data-in="tn-${c.id}">Solicitar tutoría →</button><p class="note" style="margin:6px 0 0">Se abre tu correo con el mensaje listo para el profesor; puedes escribir tus observaciones antes de enviarlo.</p></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tut-btn');if(!b)return;const inp=document.getElementById(b.dataset.in),nom=(inp&&inp.value.trim())||'[tu nombre]';try{if(inp&&inp.value.trim())localStorage.setItem('rutas-ad-nombre',inp.value.trim())}catch(_){}const r=`Ruta ${b.dataset.n}: ${b.dataset.t}`;const asunto=`Solicitud de tutoría – Animación Digital – ${r}`;const cuerpo=`Yo, ${nom}, solicito una tutoría sobre el tema ${r}.\n\nObservaciones: `;location.href=`mailto:${TUT_MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('tut-nombre')&&!e.target.value){try{e.target.value=localStorage.getItem('rutas-ad-nombre')||''}catch(_){}}});
 const AHORA=new Date(Date.now()-5*36e5).toISOString().slice(0,16);
 const entEstado=id=>{const e=ENTREGA[id];return AHORA<e[2]?"antes":AHORA<e[4]?"abierta":"cerrada"};
 const entBoton=id=>{const e=ENTREGA[id],st=entEstado(id);return st==="abierta"?`<a class="subir" href="${esc(e[1])}" target="_blank" rel="noopener">Subir entrega en Moodle →</a><p class="note" style="margin:6px 0 0">Hasta el ${esc(e[5])}</p>`:st==="antes"?`<span class="subir off">${LK}Se habilita el ${esc(e[3])}</span><p class="note" style="margin:6px 0 0">Entrega hasta el ${esc(e[5])}</p>`:`<span class="subir off">Entrega cerrada</span><p class="note" style="margin:6px 0 0">Cerró el ${esc(e[5])}</p>`};
@@ -824,7 +830,7 @@ ${(c.demos||[]).map((d,i)=>demo(c,d,i)).join('')}</div>
 <div class="cols" style="margin-top:24px">
 <div><div class="open"><span class="t">${esc(c.abierto.t)}</span><p>${esc(c.abierto.d)}</p>${c.abierto.instrucciones?`<h3 style="font-size:16px">Instrucciones para grabar tu plano</h3>${list(c.abierto.instrucciones,'must')}`:''}<h3 style="font-size:16px">Variantes para explorar</h3>${list(c.abierto.explora)}</div>
 ${c.opcional?`<div class="duo"><div class="auto"><span class="t">Trabajo autónomo</span><p style="margin:0">${esc(c.autonomo)}</p></div><div class="opc"><span class="t">${esc(c.opcional.t)}</span><p style="margin:0">${esc(c.opcional.d)}</p></div></div>`:`<div class="auto"><span class="t">Trabajo autónomo</span><p style="margin:0">${esc(c.autonomo)}</p></div>`}</div>
-<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${ENTREGA[c.id]?`<p class="note" style="margin:10px 0 0">En Moodle: ${esc(ENTREGA[c.id][0])}</p>${entBoton(c.id)}`:''}</div></div></div>
+<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${ENTREGA[c.id]?`<p class="note" style="margin:10px 0 0">En Moodle: ${esc(ENTREGA[c.id][0])}</p>${entBoton(c.id)}`:''}${tutHTML(c)}</div></div></div>
 <div class="sec"><h3 class="sh"><span>4</span>Resultados esperados</h3><div class="box"><h3>Lo que debes poder mostrar al terminar</h3>${list(c.resultados,'must')}<p class="crit" style="margin:12px 0 0">${esc(c.criterio)}</p></div></div>
 <div class="pn">${pv?`<a href="${esc(link(temaDe(pv.id),pv.id))}">← Ruta ${pv.sesion}: ${esc(pv.titulo)}</a>`:(P.tema==='indice'?'<a href="#portada">← Índice</a>':`<a href="${esc(P.urls.indice)}">⌂ Inicio</a>`)}${nx?`<a href="${esc(link(temaDe(nx.id),nx.id))}">Ruta ${nx.sesion}: ${esc(nx.titulo)} →</a>`:(P.tema==='indice'?'<a href="#portada">Volver al índice</a>':`<a href="#portada">Volver al tema</a><a href="${esc(P.urls.indice)}">⌂ Inicio</a>`)}</div>
 </div></section>`};

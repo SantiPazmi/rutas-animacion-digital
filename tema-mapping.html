@@ -158,7 +158,8 @@ nav a.off{border-style:dashed;color:var(--mut)}
 </div></header>
 <div id="tl"></div>
 <section class="band" id="entregas" hidden><div class="wrap" id="ent"></div></section>
-<main id="indice"></main></div>
+<main id="indice"></main>
+<section class="band" id="creditos" hidden><div class="wrap"><h2>Créditos</h2><p><b>Autoría</b><br>Mg. Santiago Pazmiño, docente, autor y diseño pedagógico y curricular.<br>Universidad UTE · Animación Digital.</p><p><b>Uso de IA (acotado)</b><br>Desarrollo y redacción asistidos con Claude, de Anthropic, bajo dirección y revisión del docente.</p><p><b>Recursos de terceros</b><br>Tutoriales y canales enlazados, y videos o imágenes de Pexels y Pixabay, cada uno con su licencia.</p><p style="margin-bottom:0"><b>Licencia</b><br>CC BY-NC-SA 4.0, sujeta a la política de propiedad intelectual de la Universidad UTE.</p></div></section></div>
 <nav class="scroll" id="nav" aria-label="Páginas"></nav>
 <main id="main"></main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
@@ -863,7 +864,7 @@ const tlWire=L=>{const r=$('tlR'),svg=$('tlSvg'),Pn=$('tlP'),cti=$('tlCti'),dot=
  svg.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=false));
  r.addEventListener('input',upd);upd()};
 if(P.tema==='indice'){const TL=tlBuild();$('tl').innerHTML=TL.html;tlWire(TL)}
-if(P.tema==='indice'){const g=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');$('ent').innerHTML=`<h2>Entregas</h2><p class="note">Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${g}`;$('entregas').hidden=false}
+if(P.tema==='indice'){const g=B.temas.map(t=>{const ids=(t.rutas||[]).filter(id=>ENTREGA[id]);if(!ids.length)return'';return `<h3 style="margin:18px 0 8px">${esc(t.t)}</h3><div class="entregas">${ids.map(id=>{const c=B.semanas.flatMap(s=>s.clases).find(x=>x.id===id),st=entEstado(id);return `<div class="entrega${st==='abierta'?'':' off'}"><h4>Ruta ${c.sesion} · ${esc(ENTREGA[id][0])}</h4><div>${entBoton(id)}</div></div>`}).join('')}</div>`}).join('');$('ent').innerHTML=`<h2>Entregas</h2><p class="note">Cada entrega se habilita el día de su clase y se cierra a la hora indicada.</p>${g}`;$('entregas').hidden=false;$('creditos').hidden=false}
 
 const AT=B.atajos;
 const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class="wrap">

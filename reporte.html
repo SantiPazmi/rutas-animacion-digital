@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reporte de evaluación formativa · Universidad UTE</title>
+<!--
+  Plantilla única del reporte (la usan la app de estudiantes y la app "Rutas docente").
+  Línea gráfica tomada de las rúbricas del profesor (Rubricas_Formativas_Animacion_Digital.xlsx):
+  Arial, azul #005E9F, azul oscuro #173A50, texto #243746, gris #4B5B65, fondos #EAF3F8 / #EFF6EB / #F5F7F8,
+  encabezado "UNIVERSIDAD UTE | DISEÑO GRÁFICO" y el logo incluido en ese archivo (logo-ute.png).
+  Datos: window.REPORTE, o el JSON guardado en localStorage['rutas-ad-reporte'] por la app de estudiantes.
+  Formato del JSON: {titulo?, asignatura, nota, estudiante, correo, fecha, filas:[{rubrica, ponderacion, puntaje, maximo, nota}], total (null = sin fila de total), observaciones?}
+-->
+<style>
+:root{--azul:#005E9F;--oscuro:#173A50;--texto:#243746;--gris:#4B5B65;--claro:#EAF3F8;--verde:#EFF6EB;--fondo:#F5F7F8}
+*{box-sizing:border-box}
+html{background:#e9edf0}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--texto);font-size:11pt;line-height:1.45}
+.hoja{background:#fff;max-width:210mm;min-height:297mm;margin:16px auto;padding:16mm 18mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.enc{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--azul);padding-bottom:10px}
+.enc img{height:54px;width:auto}
+.enc .linea{color:var(--azul);font-weight:700;font-size:10pt;letter-spacing:.04em}
+.enc .fac{color:var(--gris);font-size:9pt}
+h1{color:var(--oscuro);font-size:18pt;margin:18px 0 2px}
+.sub{color:var(--gris);font-size:10pt;margin:0 0 14px}
+.datos{display:grid;grid-template-columns:150px 1fr;gap:0;border:1px solid #c9d6de;margin:10px 0 18px}
+.datos div{padding:6px 10px;border-bottom:1px solid #dbe4ea}
+.datos .k{background:var(--claro);color:var(--oscuro);font-weight:700}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th{background:var(--azul);color:#fff;text-align:left;font-size:10pt;padding:7px 10px}
+td{border-bottom:1px solid #dbe4ea;padding:7px 10px}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{background:var(--verde);color:var(--oscuro);font-weight:700;font-size:12pt;border-top:2px solid var(--oscuro)}
+.escala{background:var(--fondo);color:var(--gris);font-size:9pt;padding:8px 10px;margin-top:14px}
+.pie{margin-top:28px;border-top:1px solid #c9d6de;padding-top:8px;color:var(--gris);font-size:8.5pt}
+.barra{max-width:210mm;margin:16px auto 0;display:flex;gap:8px;justify-content:flex-end}
+.barra button{font:inherit;font-weight:700;background:var(--azul);color:#fff;border:0;padding:10px 16px;cursor:pointer}
+.vacio{max-width:210mm;margin:40px auto;padding:24px;background:#fff;color:var(--oscuro)}
+@media print{html{background:#fff}.hoja{box-shadow:none;margin:0;max-width:none;min-height:0;padding:12mm 14mm}.barra{display:none}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<div class="barra"><button type="button" onclick="print()">Imprimir o guardar como PDF</button></div>
+<div id="r"></div>
+<script>
+(function(){
+  var R=window.REPORTE;
+  if(!R){try{R=JSON.parse(localStorage.getItem('rutas-ad-reporte')||'null')}catch(e){R=null}}
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+  var f2=function(x){return (Math.round(x*100)/100).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  if(!R){document.getElementById('r').innerHTML='<div class="vacio">No hay datos para el reporte. Ábrelo desde la sección Rúbricas de la app.</div>';return}
+  var logo=window.LOGO_UTE||'icons/logo-ute.png';
+  document.getElementById('r').innerHTML='<div class="hoja">'+
+   '<div class="enc"><img src="'+esc(logo)+'" alt="Universidad UTE"><div><div class="linea">UNIVERSIDAD UTE &nbsp;|&nbsp; DISEÑO GRÁFICO</div><div class="fac">Facultad de Arquitectura y Urbanismo · Carrera de Diseño Gráfico</div></div></div>'+
+   '<h1>'+esc(R.titulo||'Reporte de evaluación formativa')+'</h1><p class="sub">'+esc(R.asignatura)+' · '+esc(R.nota)+'</p>'+
+   '<div class="datos"><div class="k">Estudiante</div><div>'+esc(R.estudiante)+'</div><div class="k">Correo</div><div>'+esc(R.correo)+'</div><div class="k">Asignatura</div><div>'+esc(R.asignatura)+'</div><div class="k">Fecha</div><div>'+esc(R.fecha)+'</div></div>'+
+   '<table><thead><tr><th>Rúbrica</th><th class="n">Ponderación</th><th class="n">Puntaje</th><th class="n">Nota</th></tr></thead><tbody>'+
+   R.filas.map(function(x){return '<tr><td>'+esc(x.rubrica)+'</td><td class="n">'+esc(x.ponderacion)+'</td><td class="n">'+(x.puntaje%1?f2(x.puntaje):x.puntaje)+' / '+x.maximo+'</td><td class="n">'+f2(x.nota)+'</td></tr>'}).join('')+
+   (R.total==null?'':'<tr class="total"><td colspan="3">Total evaluación formativa (sobre 10)</td><td class="n">'+f2(R.total)+'</td></tr>')+'</tbody></table>'+
+   (R.observaciones?'<p><b>Observaciones:</b> '+esc(R.observaciones)+'</p>':'')+
+   '<div class="escala">Escala de cada ítem: 3 = Competencia adquirida · 2 = En proceso avanzado · 1 = En proceso inicial · 0 = Competencia no adquirida. Ponderación: heteroevaluación 60 %, autoevaluación 20 %, coevaluación 20 %.</div>'+
+   '<div class="pie">Mg. Santiago Pazmiño · Carrera de Diseño Gráfico, Facultad de Arquitectura y Urbanismo, Universidad UTE · Animación Digital. Reporte generado desde Rutas de Animación Digital.</div></div>';
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 /* Rutas de Animación Digital: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-ad-v22';
+const VERSION = 'rutas-ad-v23';
 const ARCHIVOS = [
   "./",
   "./index.html",
+  "./reporte.html",
   "./ruta-01.html",
   "./ruta-02.html",
   "./ruta-03.html",
@@ -47,7 +48,8 @@ const ARCHIVOS = [
   "./icons/icon-192.png",
   "./icons/icon-512-maskable.png",
   "./icons/icon-512.png",
-  "./icons/icon.svg"
+  "./icons/icon.svg",
+  "./icons/logo-ute.png"
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

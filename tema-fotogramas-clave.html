@@ -661,7 +661,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const $=id=>document.getElementById(id);
 const TUT_MAIL='santiago.pazmino@ute.edu.ec';
 // Registro en Supabase: APAGADO. Para conectarlo ver supabase/LEEME.md (activo, url y clave anon).
-const SOL={activo:false,url:'',clave:'',asignatura:'Animación Digital'};
+const SOL={activo:false,url:'',clave:'',asignatura:'animacion-digital'};
 const registrar=(b,m)=>{if(!SOL.activo||!SOL.url||!SOL.clave)return;try{const inp=document.getElementById(b.dataset.in);const nom=(inp&&inp.value.trim())||(()=>{try{return localStorage.getItem('rutas-ad-nombre')}catch(_){return null}})()||null;const d=b.dataset.k==='tarde'?{tipo:'atrasada',entrega:ENTREGA[b.dataset.e][0],ruta:+b.dataset.e.slice(7)}:{tipo:'tutoria',ruta:+b.dataset.n,titulo:b.dataset.t};fetch(SOL.url.replace(/\/$/,'')+'/rest/v1/solicitudes',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SOL.clave,Authorization:'Bearer '+SOL.clave,Prefer:'return=minimal'},body:JSON.stringify(Object.assign({asignatura:SOL.asignatura,nombre:nom,asunto:m.asunto,cuerpo:m.cuerpo},d))}).catch(()=>{})}catch(_){}};
 const OWA=(a,c)=>`https://outlook.office365.com/owa/?path=${encodeURIComponent('/mail/action/compose')}&to=${encodeURIComponent(TUT_MAIL)}&subject=${encodeURIComponent(a)}&body=${encodeURIComponent(c)}`;
 const AYUDA_COPIA='<p class="note" style="margin:6px 0 0">Si el mensaje no aparece después de iniciar sesión, vuelve a tocar el botón. También puedes copiar el texto y pegarlo en un correo nuevo.</p>';

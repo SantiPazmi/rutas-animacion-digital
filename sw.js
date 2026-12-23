@@ -1,6 +1,6 @@
 /* Rutas de Animación Digital: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-ad-v23';
+const VERSION = 'rutas-ad-v26';
 const ARCHIVOS = [
   "./",
   "./index.html",

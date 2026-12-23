@@ -165,6 +165,13 @@ nav a.dada-n{color:var(--mut)}
 .modal .tut-nombre{max-width:none}
 body.con-modal{overflow:hidden}
 .copiar{cursor:pointer;font:inherit;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.plegable>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px}
+.plegable>summary::-webkit-details-marker{display:none}
+.plegable>summary h2{margin:0}
+.plegable>summary::after{content:"+";font-size:28px;font-weight:800;color:var(--yel);border:2px solid var(--yel);border-radius:999px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.plegable[open]>summary::after{content:"−"}
+.plegable[open]>summary{margin-bottom:16px}
+.plegable>summary:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
 .modal .caja-ancha{max-width:760px}
 .rub-sec{margin:18px 0 6px;color:var(--yel);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .rub-item{border-top:2px solid #333;padding:10px 0}
@@ -190,7 +197,49 @@ body.con-modal{overflow:hidden}
 <div class="brand" id="brand"></div>
 <div class="hero">
 <div id="heroText"></div>
-<div><canvas class="cv" data-demo="tracker" data-mode="resultado" aria-label="Simulación de un título 3D integrado en un plano de video"></canvas><p class="cap" id="heroCap"></p></div>
+<div><figure class="anim-ini" role="img" aria-label="Animación: una pelota rebota; abajo, sus fotogramas clave en la línea de tiempo y la curva de interpolación: acelera al caer y frena al subir.">
+<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect width="640" height="380" fill="#000"/>
+<!-- escenario -->
+<line x1="40" y1="190" x2="600" y2="190" class="ai-suelo"/>
+<ellipse cx="320" cy="192" rx="26" ry="5" class="ai-sombra"/>
+<g class="ai-bola-y"><g class="ai-bola-sq"><circle cx="320" cy="60" r="22" class="ai-bola"/></g></g>
+<!-- línea de tiempo con fotogramas clave -->
+<text x="40" y="222" class="ai-txt">Fotogramas clave</text>
+<line x1="60" y1="238" x2="580" y2="238" class="ai-reg"/>
+<g class="ai-kf"><path d="M60 230l8 8-8 8-8-8z"/><path d="M320 230l8 8-8 8-8-8z"/><path d="M580 230l8 8-8 8-8-8z"/></g>
+<!-- editor de gráficos -->
+<text x="40" y="268" class="ai-txt">Editor de gráficos · curva de interpolación</text>
+<rect x="60" y="278" width="520" height="84" class="ai-graf"/>
+<path d="M60 290 C203 290 320 317.9 320 352 C320 317.9 437 290 580 290" class="ai-curva"/>
+<circle cx="60" cy="290" r="4" class="ai-pt"/><circle cx="320" cy="352" r="4" class="ai-pt"/><circle cx="580" cy="290" r="4" class="ai-pt"/>
+<g class="ai-x"><line x1="60" y1="226" x2="60" y2="366" class="ai-cabezal"/><g class="ai-y"><circle cx="60" cy="290" r="7" class="ai-punto"/></g></g>
+</svg>
+<style>
+.anim-ini{margin:0}.anim-ini svg{width:100%;height:auto;display:block;border:2px solid var(--line,#333);background:#000}
+.anim-ini .ai-suelo{stroke:var(--mut,#8a8a8a);stroke-width:2}
+.anim-ini .ai-sombra{fill:#ffffff22;transform-box:fill-box;transform-origin:center;animation:ai-sombra 1.6s infinite}
+.anim-ini .ai-bola{fill:var(--yel,#ffd21f)}
+.anim-ini .ai-bola-y{animation:ai-cae 1.6s infinite}
+.anim-ini .ai-bola-sq{transform-box:fill-box;transform-origin:50% 100%;animation:ai-aplasta 1.6s infinite}
+.anim-ini .ai-txt{fill:var(--mut,#8a8a8a);font:600 13px system-ui,sans-serif}
+.anim-ini .ai-reg{stroke:var(--line,#333);stroke-width:2}
+.anim-ini .ai-kf path{fill:var(--yel,#ffd21f)}
+.anim-ini .ai-graf{fill:#ffffff08;stroke:var(--line,#333);stroke-width:1}
+.anim-ini .ai-curva{fill:none;stroke:var(--ink,#f2f2f2);stroke-width:3}
+.anim-ini .ai-pt{fill:#000;stroke:var(--yel,#ffd21f);stroke-width:2}
+.anim-ini .ai-cabezal{stroke:#ff5a36;stroke-width:2}
+.anim-ini .ai-punto{fill:#ff5a36}
+.anim-ini .ai-x{animation:ai-x 1.6s linear infinite}
+.anim-ini .ai-y{animation:ai-y 1.6s infinite}
+@keyframes ai-cae{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:translateY(108px);animation-timing-function:cubic-bezier(0,.55,.45,1)}100%{transform:translateY(0)}}
+@keyframes ai-y{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:translateY(62px);animation-timing-function:cubic-bezier(0,.55,.45,1)}100%{transform:translateY(0)}}
+@keyframes ai-x{from{transform:translateX(0)}to{transform:translateX(520px)}}
+@keyframes ai-aplasta{0%,44%,56%,100%{transform:scale(1,1)}50%{transform:scale(1.3,.7)}}
+@keyframes ai-sombra{0%,100%{transform:scale(.45);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.anim-ini *{animation:none!important}}
+</style>
+</figure><p class="cap" id="heroCap"></p></div>
 </div>
 </div></header>
 <div id="tl"></div>
@@ -202,7 +251,7 @@ body.con-modal{overflow:hidden}
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 
 <script>
-const PAGINA={"tema": "indice", "urls": {"indice": "index.html", "inicio": "tema-introduccion.html", "keyframes": "tema-fotogramas-clave.html", "formas": "tema-formas.html", "capas": "tema-capas.html", "efectos": "tema-efectos.html", "winareq": "tema-winareq.html", "3d": "tema-3d.html", "mapping": "tema-mapping.html"}, "hero": {"nombre": "Universidad UTE · Animación Digital en After Effects", "titulo": "Rutas de Animación Digital", "lead": "Una página de rutas por cada tema del sílabo. Cada ruta es una clase, con su número de sesión del sílabo: qué es, herramientas y habilidades, ejercicios en clase con trabajo autónomo, y resultados esperados. Las rutas de temas ya dados en clase sirven de guía de repaso.", "datos": [["Programa", "After Effects"], ["Nivel", "5.º · periodo 2026-2"], ["Horario", "Martes 12:00–14:00 · Jueves 14:00–16:00"], ["Temas", ["Introducción a After Effects · rutas 1 y 2", "Fotogramas clave y timing · rutas 3, 10 y 11", "Formas y gráficos vectoriales · rutas 4, 5, 7 y 8", "Capas y precomposiciones · rutas 6 y 9", "Controladores de expresión y efectos avanzados · rutas 12 y 17 a 22", "Proyecto WINAREQ y Nota 1 · rutas 13 a 16", "Integración 3D · rutas 23 y 24", "Video mapping · rutas 25 a 30"]]]}};
+const PAGINA={"tema": "indice", "urls": {"indice": "index.html", "inicio": "tema-introduccion.html", "keyframes": "tema-fotogramas-clave.html", "formas": "tema-formas.html", "capas": "tema-capas.html", "efectos": "tema-efectos.html", "winareq": "tema-winareq.html", "3d": "tema-3d.html", "mapping": "tema-mapping.html"}, "hero": {"nombre": "Universidad UTE · Animación Digital en After Effects", "titulo": "Rutas de Animación Digital", "lead": "Una página de rutas por cada tema del sílabo. Cada ruta es una clase, con su número de sesión del sílabo: qué es, herramientas y habilidades, ejercicios en clase con trabajo autónomo, y resultados esperados. Las rutas de temas ya dados en clase sirven de guía de repaso.", "datos": [["Programa", "After Effects"], ["Nivel", "5.º · periodo 2026-2"], ["Horario", ["Martes 12:00–14:00", "Jueves 14:00–16:00"]]], "pie_hero": "Una pelota que rebota: sus fotogramas clave y la curva de interpolación: acelera al caer y frena al subir."}};
 /* =====================================================================
    CONTENIDO DE LA BITÁCORA
    Para otra materia (Photoshop, Dirección de Arte...) se cambia solo
@@ -970,7 +1019,7 @@ ${c.opcional?`<div class="duo"><div class="auto"><span class="t">Trabajo autóno
 $('indice').innerHTML=`<section class="band cls"><div class="wrap">${P.tema==='indice'?`<h2>Calendario</h2><p class="note">Dos rutas por semana: martes y jueves. Siempre tienes abiertas las rutas de las dos próximas clases.</p><div class="cal">${B.calendario.map((x,i)=>`<div id="semana-${i+1}"><span class="t">${esc(x.t)}</span>${/^Ya dada en clase/.test(x.fecha)?`<h3 style="margin-top:6px"><span class="dada">Ya dada en clase</span></h3><p style="margin:4px 0 8px"><a class="repasar" href="${esc(link(x.tema,x.ir))}">Quiero repasar →</a></p>`:`<h3 style="margin-top:6px">${esc(x.fecha)}</h3>`}${(()=>{const sm=x.ir&&B.semanas.find(s=>s.clases.some(c=>c.id===x.ir));return sm?`<ul class="lista-rutas">${sm.clases.map(c=>cerrada(c.id)?`<li class="note">${LK}Ruta ${c.sesion} · ${esc(c.titulo)} · <span class="abre">${esc(abreTxt(c.id).toLowerCase())}</span></li>`:`<li><a href="${esc(link(temaDe(c.id),c.id))}">Ruta ${c.sesion} · ${esc(c.titulo)}</a></li>`).join('')}</ul>`:`<p style="margin:0">${esc(x.d)}</p>`})()}</div>`).join('')}</div>`:'<h2>Rutas de este tema</h2>'}
 <p class="note">Cada ruta es una página con cuatro partes: qué es, herramientas y habilidades, ejercicios en clase con su trabajo autónomo, y resultados esperados.</p>${SEM.map(s=>`<h3 style="margin-top:30px">${esc(s.titulo)} ${/^Ya dada en clase/.test(s.fecha)?`<span class="dada" style="font-size:16px">· Ya dada en clase</span> <a class="repasar" style="font-size:16px" href="#${s.clases.find(c=>MOSTRAR.includes(c.id)).id}">Quiero repasar →</a>`:`<span class="note">· ${esc(s.fecha)}</span>`}</h3><div class="cards">${s.clases.filter(c=>MOSTRAR.includes(c.id)).map(c=>(cerrada(c.id)?`<a class="card cerrada" href="#${c.id}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(c.fecha)}</p><span class="abre">${LK}${esc(abreTxt(c.id))}</span></div></a>`:`<a class="card" href="#${c.id}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(c.fecha)} · ${esc(c.producto)}</p><p style="margin-bottom:6px">${esc(c.encargo)}</p><span class="go">Abrir la ruta →</span></div></a>`)).join('')}</div>`).join('')}</div></section>
 <section class="band cls"><div class="wrap"><h2>${esc(B.atajos.titulo)}</h2><p class="lead" style="max-width:70ch">${esc(B.atajos.intro)}</p><a class="card" href="${P.tema==='indice'?'#atajos':esc(P.urls.indice)}" style="grid-template-columns:minmax(0,1fr);margin-top:14px"><div><h3>Atajos de teclado, guía para personalizarlos y ${B.atajos.fichas.length} trucos</h3><p class="note" style="margin-bottom:6px">${B.atajos.fichas.map(f=>esc(f.nombre)).join(" · ")}</p><span class="go">Abrir Atajos de ruta →</span></div></a></div></section>
-<section class="band cls" id="reglas"><div class="wrap"><h2>Cómo usar estas rutas</h2><div class="rules">${B.reglas.map(r=>`<div><h3>${esc(r[0])}</h3><p style="margin:0">${esc(r[1])}</p></div>`).join('')}</div><p class="note" style="margin-top:14px">Niveles de IA de la UTE: ${['IAAD','IAA','IANP'].map(ia).join(' ')}</p></div></section>`;
+<section class="band cls" id="reglas"><div class="wrap"><details class="plegable"><summary><h2>Cómo usar estas rutas</h2></summary><div class="rules">${B.reglas.map(r=>`<div><h3>${esc(r[0])}</h3><p style="margin:0">${esc(r[1])}</p></div>`).join('')}</div><p class="note" style="margin-top:14px">Niveles de IA de la UTE: ${['IAAD','IAA','IANP'].map(ia).join(' ')}</p></details></div></section>`;
 /* ---------- Línea de tiempo del curso (como la de After Effects) ---------- */
 const TLC={"inicio": "Introducción", "keyframes": "Fotogramas clave", "formas": "Formas", "capas": "Capas", "efectos": "Expresiones", "winareq": "WINAREQ", "3d": "Integración 3D", "mapping": "Video mapping"};
 const TLR=B.semanas.flatMap(s=>s.clases).slice().sort((a,b)=>a.sesion-b.sesion);
